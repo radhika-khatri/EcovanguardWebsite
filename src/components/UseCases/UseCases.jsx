@@ -20,7 +20,7 @@ function UseCases() {
       </h2>
 
       <p className="sectionText">
-        Aethera adapts seamlessly across residential,
+        EcoVanguard adapts seamlessly across residential,
         agricultural, educational, and commercial
         environments, making sustainable waste
         management accessible wherever organic waste

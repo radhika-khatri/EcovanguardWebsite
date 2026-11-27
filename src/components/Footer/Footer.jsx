@@ -7,7 +7,7 @@ function Footer() {
 
       <div className="footerTop">
 
-        <h2>Aethera</h2>
+        <h2>EcoVanguard</h2>
 
         <p>
           Turning Sustainability Into Habit
@@ -21,15 +21,17 @@ function Footer() {
 
           <FaEnvelope />
 
-          <span>contact@aethera.com</span>
+          <span>radhikakhatri9876@gmail.com</span>
 
         </div>
 
+        
+
         <div className="footerItem">
 
-          <FaLinkedin />
+          <FaEnvelope />
 
-          <span>linkedin.com/company/aethera</span>
+          <span>adittewari48@gmail.com</span>
 
         </div>
 
@@ -37,7 +39,7 @@ function Footer() {
 
       <div className="footerBottom">
 
-        © 2026 Aethera. All Rights Reserved.
+        © 2026 EcoVanguard. All Rights Reserved.
 
       </div>
 

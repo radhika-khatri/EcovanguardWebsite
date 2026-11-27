@@ -17,7 +17,7 @@ function Business() {
 
             <div className="businessHeading">
 
-                <span>WHY AETHERA</span>
+                <span>WHY EcoVanguard</span>
 
                 <h2>
                     More Than A Biodigester.
@@ -28,7 +28,7 @@ function Business() {
                 <p>
 
                     We believe sustainability should become part of everyday life.
-                    Aethera is designed to make waste management cleaner,
+                    EcoVanguard is designed to make waste management cleaner,
                     simpler and more valuable for communities,
                     institutions and businesses.
 

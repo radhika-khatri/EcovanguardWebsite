@@ -36,9 +36,7 @@ transition={{delay:.5}}
 
 >
 
-Aethera transforms organic waste into clean renewable energy,
-creating a future where sustainability becomes effortless.
-
+EcoVanguard is a sustainability driven startup delivering smart waste management solutions for commercial buildings and farms through AI powered segregation, IoT integration, and automated sorting systems that reduce landfill waste and improve efficiency.
 </motion.p>
 
 <motion.div
@@ -51,7 +49,7 @@ transition={{delay:1}}
 
 >
 
-<a href="#solution">
+<a href="#wss">
 
 <button>
 

@@ -6,7 +6,7 @@ function Navbar() {
 
       <div className="logo">
         <span className="logoIcon">✦</span>
-        <h2>Aethera</h2>
+        <h2>EcoVanguard</h2>
       </div>
 
       <ul>
@@ -15,7 +15,7 @@ function Navbar() {
 
         <li><a href="#problem">Problem</a></li>
 
-        <li><a href="#solution">Solution</a></li>
+        <li><a href="#steps">Idea</a></li>
 
         <li><a href="#impact">Impact</a></li>
 

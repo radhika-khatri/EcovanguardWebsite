@@ -6,7 +6,7 @@ function Performance() {
 
       <div className="performanceHeading">
 
-        <span>WHAT AETHERA DELIVERS</span>
+        <span>WHAT EcoVanguard DELIVERS</span>
 
         <h2>
           Designed for Sustainable Performance
@@ -27,7 +27,7 @@ function Performance() {
           <h3>Biodigester Capacity</h3>
 
           <p>
-            A 45,000 litre biodigester designed for continuous organic waste
+            A 50,000 litre biodigester designed for continuous organic waste
             processing, ensuring reliable operation for communities and
             commercial applications.
           </p>

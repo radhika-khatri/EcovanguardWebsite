@@ -9,6 +9,8 @@ import Founders from "./components/Founders/Founders";
 import Footer from "./components/Footer/Footer";
 
 import "./styles/global.css";
+import WSS from "./components/wss/wss";
+import Steps from "./components/steps/steps";
 
 function App() {
   return (
@@ -16,6 +18,8 @@ function App() {
       <Navbar />
       <Hero />
       <Problem />
+      <WSS />
+      <Steps /> 
       <Solution />
       <Impact />
       <UseCases />

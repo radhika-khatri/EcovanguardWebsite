@@ -1,0 +1,105 @@
+/* Class names are prefixed with "wss" so they don't clash with Solution.css */
+
+.wss{
+
+display:flex;
+
+flex-direction:column;
+
+gap:80px;
+
+}
+
+/* ---------- TOP SECTION ---------- */
+
+.wssTop{
+
+display:grid;
+
+grid-template-columns:.9fr 1.1fr;
+
+gap:90px;
+
+align-items:center;
+
+}
+
+.wssImage{
+
+display:flex;
+
+justify-content:center;
+
+align-items:flex-start;
+
+}
+
+.wss img{
+
+width:100%;
+
+max-width:520px;
+
+border-radius:35px;
+
+box-shadow:0 40px 90px rgba(0,0,0,.5);
+
+transform:translateY(-40px);
+
+}
+
+.wss span{
+
+color:#7BE495;
+
+letter-spacing:4px;
+
+font-size:14px;
+
+}
+
+.wss h2{
+
+font-size:55px;
+
+margin:20px 0;
+
+line-height:1.2;
+
+}
+
+.wss p{
+
+font-size:18px;
+
+color:#c7c7c7;
+
+line-height:1.8;
+
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width:900px){
+
+.wssTop{
+
+grid-template-columns:1fr;
+
+gap:50px;
+
+}
+
+.wss img{
+
+transform:none;
+
+}
+
+.wss h2{
+
+font-size:38px;
+
+}
+
+}

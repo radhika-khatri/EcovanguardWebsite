@@ -29,10 +29,10 @@ function Founders() {
 
         <span>OUR FOUNDERS</span>
 
-        <h2>The Minds Behind Aethera</h2>
+        <h2>The Minds Behind EcoVanguard</h2>
 
         <p>
-          Aethera was founded with a shared vision of transforming organic waste
+          EcoVanguard was founded with a shared vision of transforming organic waste
           into valuable resources through sustainable innovation. Our mission is
           to create solutions that contribute to a cleaner, greener and more
           sustainable future.

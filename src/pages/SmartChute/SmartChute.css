@@ -1,0 +1,279 @@
+.chuteTags{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:30px;
+}
+
+/* ---------- Overview ---------- */
+
+.overview{
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid rgba(123,228,149,.25);
+  background:var(--card);
+  box-shadow:0 40px 90px rgba(0,0,0,.5);
+}
+
+.overview img{
+  width:100%;
+  height:auto;
+}
+
+.overview figcaption{
+  padding:20px 26px;
+  text-align:center;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+/* ---------- Key functions ---------- */
+
+.centralCard{
+  display:flex;
+  align-items:center;
+  gap:26px;
+  height:auto;
+  margin-top:26px;
+  border-color:rgba(123,228,149,.3);
+  background:
+    radial-gradient(circle at left, rgba(27,94,32,.55), rgba(255,255,255,.04) 70%);
+}
+
+.centralCard .iconBadge{
+  flex-shrink:0;
+  margin-bottom:0;
+}
+
+.centralText{
+  flex:1;
+}
+
+.centralCard .btn{
+  flex-shrink:0;
+}
+
+/* ---------- Modules ---------- */
+
+.moduleHead{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.moduleHead .iconBadge{
+  flex-shrink:0;
+  margin-bottom:0;
+}
+
+.moduleHead h3{
+  margin-bottom:4px;
+}
+
+.moduleHead span{
+  font-size:14px;
+  letter-spacing:1px;
+  color:var(--green);
+}
+
+/* ---------- Retrofit ---------- */
+
+.retrofitList{
+  display:grid;
+  gap:16px;
+}
+
+.retrofitList li{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  padding:24px 28px;
+  border-radius:22px;
+  border:1px solid var(--line);
+  background:var(--card);
+  backdrop-filter:blur(12px);
+}
+
+.retrofitList li > span{
+  font-size:34px;
+  font-weight:700;
+  line-height:1;
+  color:var(--green);
+}
+
+.retrofitList strong{
+  display:block;
+  font-size:20px;
+  font-weight:600;
+}
+
+.retrofitList small{
+  font-size:15px;
+  color:var(--muted);
+}
+
+/* ---------- Architecture ---------- */
+
+.arch{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:26px;
+  align-items:stretch;
+}
+
+.archCol{
+  padding:34px;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:var(--card);
+  backdrop-filter:blur(12px);
+}
+
+.archHead{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+
+.archHead > svg{
+  font-size:28px;
+  color:var(--green);
+}
+
+.archHead h3{
+  font-size:22px;
+  font-weight:600;
+}
+
+.archHead span{
+  font-size:14px;
+  color:var(--dim);
+}
+
+.archLink{
+  position:relative;
+  align-self:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:26px 22px;
+  text-align:center;
+  border-radius:22px;
+  border:1px dashed rgba(123,228,149,.5);
+  background:rgba(123,228,149,.06);
+}
+
+.archLink svg{
+  margin-bottom:6px;
+  font-size:26px;
+  color:var(--green);
+}
+
+.archLink strong{
+  font-size:17px;
+  font-weight:600;
+}
+
+.archLink span{
+  font-size:14px;
+  color:var(--muted);
+}
+
+.archLink::before,
+.archLink::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:26px;
+  border-top:1px dashed rgba(123,228,149,.5);
+}
+
+.archLink::before{ right:100%; }
+.archLink::after{ left:100%; }
+
+.archRoom{
+  display:grid;
+  gap:14px;
+  margin-top:26px;
+}
+
+.archRoom li{
+  padding:16px 18px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+}
+
+.archRoom strong{
+  margin-right:10px;
+  font-size:17px;
+  font-weight:600;
+}
+
+.archRoom span{
+  font-size:14px;
+  color:var(--green);
+}
+
+.archRoom p{
+  margin-top:8px;
+  font-size:14.5px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width:1000px){
+
+  .arch{ grid-template-columns:1fr; }
+
+  .archLink{
+    justify-self:center;
+    min-width:240px;
+  }
+
+  .archLink::before,
+  .archLink::after{
+    top:auto;
+    left:50%;
+    right:auto;
+    width:0;
+    height:26px;
+    border-top:none;
+    border-left:1px dashed rgba(123,228,149,.5);
+  }
+
+  .archLink::before{ bottom:100%; }
+  .archLink::after{ top:100%; }
+
+}
+
+@media (max-width:768px){
+
+  .centralCard{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+  }
+
+  .centralCard .btn{ width:100%; }
+
+  .archCol{
+    padding:26px 22px;
+    border-radius:22px;
+  }
+
+  .retrofitList li{ padding:20px 22px; }
+
+  .overview figcaption{
+    padding:16px 18px;
+    font-size:14px;
+  }
+
+}

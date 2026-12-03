@@ -1,27 +1,59 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { FaBars, FaTimes } from "react-icons/fa";
+
 import "./Navbar.css";
 
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/solutions", label: "Solutions" },
+  { to: "/smart-chute", label: "Smart Chute" },
+  { to: "/dashboard", label: "Dashboard" },
+  { to: "/gallery", label: "Gallery" },
+];
+
 function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKey = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <nav className="navbar">
 
-      <div className="logo">
+      <Link to="/" className="logo" onClick={() => setOpen(false)}>
         <span className="logoIcon">✦</span>
         <h2>EcoVanguard</h2>
-      </div>
+      </Link>
 
-      <ul>
+      <button
+        type="button"
+        className="navToggle"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        aria-controls="navLinks"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? <FaTimes /> : <FaBars />}
+      </button>
 
-        <li><a href="#hero">Home</a></li>
+      <ul id="navLinks" className={open ? "isOpen" : ""}>
 
-        <li><a href="#problem">Problem</a></li>
-
-        <li><a href="#steps">Idea</a></li>
-
-        <li><a href="#impact">Impact</a></li>
-
-        <li><a href="#usecases">Use Cases</a></li>
-
-        <li><a href="#founders">Founders</a></li>
+        {links.map((link) => (
+          <li key={link.to}>
+            <NavLink to={link.to} end={link.to === "/"} onClick={() => setOpen(false)}>
+              {link.label}
+            </NavLink>
+          </li>
+        ))}
 
       </ul>
 

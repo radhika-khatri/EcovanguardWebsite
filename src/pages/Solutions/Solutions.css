@@ -1,0 +1,87 @@
+/* ---------- Process ---------- */
+
+.processGrid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:44px;
+}
+
+.processCard{
+  position:relative;
+}
+
+.processIndex{
+  display:block;
+  margin-bottom:18px;
+  font-size:46px;
+  font-weight:700;
+  line-height:1;
+  color:var(--green);
+  opacity:.9;
+}
+
+.processCard h3{
+  font-size:26px;
+}
+
+.processArrow{
+  position:absolute;
+  top:50%;
+  right:-34px;
+  font-size:22px;
+  color:var(--green);
+  animation:processArrow 1.6s ease-in-out infinite;
+}
+
+@keyframes processArrow{
+  0%, 100%{ transform:translate(0, -50%); opacity:.45; }
+  50%{ transform:translate(6px, -50%); opacity:1; }
+}
+
+/* ---------- Outputs ---------- */
+
+.outputGrid{
+  margin-top:64px;
+}
+
+.outputCard{
+  display:flex;
+  gap:22px;
+  align-items:flex-start;
+}
+
+.outputCard .iconBadge{
+  flex-shrink:0;
+  margin-bottom:0;
+}
+
+@media (max-width:900px){
+
+  .processGrid{
+    grid-template-columns:1fr;
+    gap:48px;
+  }
+
+  .processArrow{
+    top:auto;
+    right:auto;
+    left:50%;
+    bottom:-36px;
+    margin-left:-11px;
+    rotate:90deg;
+  }
+
+  @keyframes processArrow{
+    0%, 100%{ transform:translate(0, 0); opacity:.45; }
+    50%{ transform:translate(6px, 0); opacity:1; }
+  }
+
+  .outputGrid{ margin-top:44px; }
+
+}
+
+@media (max-width:600px){
+
+  .outputCard{ gap:16px; }
+
+}

@@ -1,87 +1,120 @@
 .footer{
-
-margin-top:120px;
-
-padding:70px 8% 40px;
-
-border-top:1px solid rgba(255,255,255,.08);
-
-background:rgba(255,255,255,.03);
-
-backdrop-filter:blur(10px);
-
+  margin-top:60px;
+  padding:70px var(--pad-x) 34px;
+  border-top:1px solid var(--line);
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(10px);
 }
 
-.footerTop{
-
-text-align:center;
-
+.footerGrid{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1.3fr;
+  gap:60px;
 }
 
-.footerTop h2{
-
-font-size:42px;
-
-margin-bottom:10px;
-
+.footerLogo{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
 }
 
-.footerTop p{
-
-font-size:18px;
-
-color:#7BE495;
-
-letter-spacing:2px;
-
+.footerLogo span{
+  font-size:26px;
+  color:var(--green);
 }
 
-.footerMiddle{
+.footerLogo h2{
+  font-size:32px;
+  font-weight:600;
+  letter-spacing:1px;
+}
 
-display:flex;
+.footerTagline{
+  margin-top:10px;
+  font-size:16px;
+  letter-spacing:2px;
+  color:var(--green);
+}
 
-justify-content:center;
+.footerAbout{
+  max-width:420px;
+  margin-top:18px;
+  font-size:15px;
+  line-height:1.8;
+  color:var(--dim);
+}
 
-gap:60px;
+.footerCol h3{
+  margin-bottom:20px;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--green);
+}
 
-margin:50px 0;
+.footerCol ul{
+  display:grid;
+  gap:14px;
+}
 
-flex-wrap:wrap;
+.footerCol a{
+  font-size:16px;
+  color:#d8d8d8;
+  transition:color .3s;
+}
 
+.footerCol a:hover{
+  color:var(--green);
 }
 
 .footerItem{
-
-display:flex;
-
-align-items:center;
-
-gap:12px;
-
-font-size:17px;
-
-color:#d8d8d8;
-
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  overflow-wrap:anywhere;
 }
 
 .footerItem svg{
-
-color:#7BE495;
-
-font-size:20px;
-
+  flex-shrink:0;
+  color:var(--green);
+  font-size:17px;
 }
 
 .footerBottom{
+  margin-top:54px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  font-size:15px;
+  color:#9e9e9e;
+}
 
-text-align:center;
+@media (max-width:900px){
 
-padding-top:30px;
+  .footerGrid{
+    grid-template-columns:1fr 1fr;
+    gap:44px;
+  }
 
-border-top:1px solid rgba(255,255,255,.08);
+  .footerBrand{ grid-column:1 / -1; }
 
-font-size:15px;
+}
 
-color:#9e9e9e;
+@media (max-width:600px){
+
+  .footer{ padding-top:54px; }
+
+  .footerGrid{
+    grid-template-columns:1fr;
+    gap:36px;
+  }
+
+  .footerLogo h2{ font-size:28px; }
+
+  .footerBottom{
+    margin-top:40px;
+    font-size:13px;
+  }
 
 }

@@ -1,32 +1,48 @@
+import { useEffect } from "react";
+import { HashRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+
+import lenis from "./lib/lenis";
+
 import Navbar from "./components/Navbar/Navbar";
-import Hero from "./components/Hero/Hero";
-import Problem from "./components/Problem/Problem";
-import Solution from "./components/Solution/Solution";
-import Impact from "./components/Impact/Impact";
-import UseCases from "./components/UseCases/UseCases";
-import Business from "./components/Business/Business";
-import Founders from "./components/Founders/Founders";
 import Footer from "./components/Footer/Footer";
 
-import "./styles/global.css";
-import WSS from "./components/wss/wss";
-import Steps from "./components/steps/steps";
+import Home from "./pages/Home/Home";
+import Solutions from "./pages/Solutions/Solutions";
+import SmartChute from "./pages/SmartChute/SmartChute";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import Gallery from "./pages/Gallery/Gallery";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    lenis.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 
 function App() {
   return (
-    <>
-      <Navbar />
-      <Hero />
-      <Problem />
-      <WSS />
-      <Steps /> 
-      <Solution />
-      <Impact />
-      <UseCases />
-      <Business />
-      <Founders />
-      <Footer />
-    </>
+    <HashRouter>
+      <MotionConfig reducedMotion="user">
+        <ScrollToTop />
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/solutions" element={<Solutions />} />
+            <Route path="/smart-chute" element={<SmartChute />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+        <Footer />
+      </MotionConfig>
+    </HashRouter>
   );
 }
 

@@ -126,7 +126,7 @@
   transition:border-color .35s, box-shadow .35s;
 }
 
-.solutionRow.isFlipped .solutionMedia{
+.solutionRow.isFlipped .solutionVisual{
   order:2;
 }
 
@@ -146,6 +146,40 @@
 
 .solutionMedia.isTall{
   aspect-ratio:722 / 584;
+}
+
+.solutionRow.smartChuteRow{
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+}
+
+.smartChuteRow .solutionMedia{
+  width:100%;
+  min-width:0;
+  background:transparent;
+}
+
+.smartChuteRow .solutionMedia img{
+  object-fit:contain;
+}
+
+.diagramButton{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:44px;
+  margin:8px auto 0;
+  padding:8px 16px;
+  border:1px solid var(--line-strong);
+  border-radius:40px;
+  background:transparent;
+  color:var(--green);
+  font-size:15px;
+  font-weight:500;
+}
+
+.diagramButton:hover{
+  border-color:var(--green);
 }
 
 .solutionText{
@@ -171,7 +205,7 @@
   font-weight:600;
 }
 
-.solutionText > p{
+.solutionIntro > p{
   font-size:17px;
   line-height:1.8;
   color:var(--muted);
@@ -191,7 +225,7 @@
     box-shadow:0 25px 70px rgba(123,228,149,.1);
   }
 
-  .solutionRow:hover .solutionMedia img{
+  .solutionRow:not(.smartChuteRow):hover .solutionMedia img{
     transform:scale(1.04);
   }
 
@@ -310,6 +344,29 @@
 
 }
 
+@media (max-width:1024px){
+
+  .solutionRow.smartChuteRow{
+    grid-template-columns:minmax(0, 560px);
+    grid-template-areas:"intro" "diagram" "details";
+    justify-content:center;
+    gap:20px;
+  }
+
+  .smartChuteRow .solutionText{ display:contents; }
+
+  .smartChuteRow .solutionIndex{ display:none; }
+
+  .smartChuteRow .solutionIntro{ grid-area:intro; }
+
+  .smartChuteRow .solutionVisual{ grid-area:diagram; }
+
+  .smartChuteRow .solutionDetails{ grid-area:details; }
+
+  .smartChuteRow .checkList{ margin-top:0; }
+
+}
+
 @media (max-width:900px){
 
   .challengeTop{
@@ -323,7 +380,7 @@
     padding:24px;
   }
 
-  .solutionRow.isFlipped .solutionMedia{ order:0; }
+  .solutionRow.isFlipped .solutionVisual{ order:0; }
 
   .solutionIndex{ font-size:64px; top:-8px; }
 
@@ -358,7 +415,7 @@
 
   .heroStrip span{ font-size:14px; }
 
-  .solutionText > p{ font-size:16px; }
+  .solutionIntro > p{ font-size:16px; }
 
   .founderGrid{
     grid-template-columns:minmax(0, 430px);

@@ -8,7 +8,7 @@ import SectionHead from "../../components/SectionHead";
 import Lightbox from "../../components/Lightbox/Lightbox";
 
 import renderImage from "../../assets/images/segregation-render.jpg";
-import chuteImage from "../../assets/images/smart-chute-system.webp";
+import chuteImage from "../../assets/images/smart-chute-system.png";
 import wssImage from "../../assets/images/wss.png";
 import digesterImage from "../../assets/images/digester.jpg";
 import digesterPoster from "../../assets/images/digester-poster.jpg";

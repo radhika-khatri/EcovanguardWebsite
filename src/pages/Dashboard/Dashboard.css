@@ -527,41 +527,6 @@
   color:var(--dim);
 }
 
-/* ---------- Control room ---------- */
-
-.roomGrid{
-  display:grid;
-  grid-template-columns:repeat(4, minmax(0, 1fr));
-  gap:14px;
-}
-
-.roomItem{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px;
-  border-radius:16px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.03);
-}
-
-.roomItem > div{
-  flex:1;
-  min-width:0;
-}
-
-.roomItem strong{
-  display:block;
-  font-size:15px;
-  font-weight:600;
-}
-
-.roomItem .kpiIcon{
-  width:40px;
-  height:40px;
-  font-size:16px;
-}
-
 .dashFoot{
   display:flex;
   flex-wrap:wrap;
@@ -590,8 +555,6 @@
     max-width:620px;
     margin:0 auto;
   }
-
-  .roomGrid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
 
 }
 
@@ -628,8 +591,6 @@
 }
 
 @media (max-width:520px){
-
-  .roomGrid{ grid-template-columns:1fr; }
 
   .kpi{
     flex-direction:column;

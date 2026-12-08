@@ -12,11 +12,8 @@ import {
   FaFlask,
   FaLock,
   FaLockOpen,
-  FaNetworkWired,
   FaPlay,
   FaRedo,
-  FaServer,
-  FaShieldAlt,
   FaSlidersH,
   FaWind,
 } from "react-icons/fa";
@@ -36,13 +33,6 @@ const STATUS_TEXT = {
 
 const AIR_TEXT = { good: "Good", elevated: "Elevated", poor: "Poor" };
 const AIR_TONE = { good: "ok", elevated: "warn", poor: "danger" };
-
-const CONTROL_ROOM = [
-  { icon: <FaServer />, name: "Server-grade PC", role: "Primary controller", status: "Online" },
-  { icon: <FaShieldAlt />, name: "Backup PLC", role: "Fail-safe control", status: "Standby" },
-  { icon: <FaNetworkWired />, name: "BMS gateway", role: "BACnet/IP", status: "Connected" },
-  { icon: <FaNetworkWired />, name: "Industrial network", role: "Ethernet / RS485", status: "Online" },
-];
 
 const clock = (time) =>
   new Date(time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -387,23 +377,6 @@ function Dashboard() {
           </Panel>
 
         </div>
-
-        {/* ---------- Control room ---------- */}
-
-        <Panel icon={<FaServer />} title="Building control room">
-          <div className="roomGrid">
-            {CONTROL_ROOM.map((item) => (
-              <div className="roomItem" key={item.name}>
-                <span className="kpiIcon">{item.icon}</span>
-                <div>
-                  <strong>{item.name}</strong>
-                  <small>{item.role}</small>
-                </div>
-                <span className="dashStatus is-ok"><i />{item.status}</span>
-              </div>
-            ))}
-          </div>
-        </Panel>
 
         <div className="dashFoot">
           <p>Want to know how the hardware behind this dashboard works?</p>

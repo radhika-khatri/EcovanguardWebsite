@@ -1,3 +1,4 @@
+import { useCallback, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -5,6 +6,7 @@ import {
   FaBolt,
   FaBuilding,
   FaCheckCircle,
+  FaExpand,
   FaGlobe,
   FaGlobeAmericas,
   FaHome,
@@ -21,13 +23,14 @@ import {
 
 import Reveal from "../../components/Reveal";
 import SectionHead from "../../components/SectionHead";
+import Lightbox from "../../components/Lightbox/Lightbox";
 import ChuteVisual from "../Dashboard/ChuteVisual";
 import { useChuteSim } from "../Dashboard/useChuteSim";
 
 import problemImage from "../../assets/images/problem.jpg";
 import wssImage from "../../assets/images/wss.png";
 import digesterImage from "../../assets/images/digester.jpg";
-import chuteImage from "../../assets/images/smart-chute-system.webp";
+import chuteImage from "../../assets/images/smart-chute-system.png";
 import aditImage from "../../assets/images/Adit.png";
 import radhikaImage from "../../assets/images/Radhika.png";
 
@@ -70,7 +73,7 @@ const solutions = [
     ],
     image: wssImage,
     alt: "3D model of the waste segregation system",
-    tall: true,
+    mediaClass: "isTall",
     links: [{ to: "/solutions", label: "See how it works" }],
   },
   {
@@ -97,6 +100,8 @@ const solutions = [
     ],
     image: chuteImage,
     alt: "Overview of the Smart Garbage Chute Management System",
+    rowClass: "smartChuteRow",
+    expandable: true,
     links: [
       { to: "/smart-chute", label: "Explore the system" },
       { to: "/dashboard", label: "Try the dashboard" },
@@ -230,6 +235,13 @@ function DemoPreview() {
 }
 
 function Home() {
+  const [diagramOpen, setDiagramOpen] = useState(false);
+  const diagramButton = useRef(null);
+  const closeDiagram = useCallback(() => {
+    setDiagramOpen(false);
+    diagramButton.current?.focus({ preventScroll: true });
+  }, []);
+
   return (
     <>
 
@@ -338,29 +350,49 @@ function Home() {
         <div className="solutionList">
           {solutions.map((item, i) => (
             <Reveal key={item.tag}>
-              <article className={`solutionRow ${i % 2 ? "isFlipped" : ""}`}>
-                <div className={`solutionMedia ${item.tall ? "isTall" : ""}`}>
-                  <img src={item.image} alt={item.alt} loading="lazy" />
+              <article className={`solutionRow ${i % 2 ? "isFlipped" : ""} ${item.rowClass ?? ""}`}>
+                <div className="solutionVisual">
+                  <div className={`solutionMedia ${item.mediaClass ?? ""}`}>
+                    <img src={item.image} alt={item.alt} loading="lazy" />
+                  </div>
+                  {item.expandable && (
+                    <button
+                      ref={diagramButton}
+                      type="button"
+                      className="diagramButton"
+                      aria-haspopup="dialog"
+                      onClick={() => setDiagramOpen(true)}
+                    >
+                      <FaExpand aria-hidden="true" /> View full diagram
+                    </button>
+                  )}
                 </div>
                 <div className="solutionText">
-                  <span className="solutionIndex">0{i + 1}</span>
-                  <span className="eyebrow">{item.tag}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                  <ul className="checkList">
-                    {item.points.map((point) => (
-                      <li key={point}><FaCheckCircle />{point}</li>
-                    ))}
-                  </ul>
-                  <div className="solutionLinks">
-                    {item.links.map((link) => (
-                      <Link key={link.to} to={link.to} className="textLink">
-                        {link.label} <FaArrowRight />
-                      </Link>
-                    ))}
+                  <div className="solutionIntro">
+                    <span className="solutionIndex">0{i + 1}</span>
+                    <span className="eyebrow">{item.tag}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                  <div className="solutionDetails">
+                    <ul className="checkList">
+                      {item.points.map((point) => (
+                        <li key={point}><FaCheckCircle />{point}</li>
+                      ))}
+                    </ul>
+                    <div className="solutionLinks">
+                      {item.links.map((link) => (
+                        <Link key={link.to} to={link.to} className="textLink">
+                          {link.label} <FaArrowRight />
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </article>
+              {item.expandable && diagramOpen && (
+                <Lightbox src={item.image} alt={item.alt} detailed onClose={closeDiagram} />
+              )}
             </Reveal>
           ))}
         </div>

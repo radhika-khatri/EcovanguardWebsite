@@ -196,37 +196,6 @@
 .archLink::before{ right:100%; }
 .archLink::after{ left:100%; }
 
-.archRoom{
-  display:grid;
-  gap:14px;
-  margin-top:26px;
-}
-
-.archRoom li{
-  padding:16px 18px;
-  border-radius:16px;
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.03);
-}
-
-.archRoom strong{
-  margin-right:10px;
-  font-size:17px;
-  font-weight:600;
-}
-
-.archRoom span{
-  font-size:14px;
-  color:var(--green);
-}
-
-.archRoom p{
-  margin-top:8px;
-  font-size:14.5px;
-  line-height:1.6;
-  color:var(--muted);
-}
-
 /* ---------- Responsive ---------- */
 
 @media (max-width:1000px){

@@ -15,7 +15,6 @@ import {
   FaNetworkWired,
   FaPlay,
   FaSatelliteDish,
-  FaServer,
   FaSyncAlt,
   FaWind,
 } from "react-icons/fa";
@@ -25,7 +24,7 @@ import Reveal from "../../components/Reveal";
 import SectionHead from "../../components/SectionHead";
 import Lightbox from "../../components/Lightbox/Lightbox";
 
-import chuteImage from "../../assets/images/smart-chute-system.webp";
+import chuteImage from "../../assets/images/smart-chute-system.png";
 
 import "./SmartChute.css";
 
@@ -124,16 +123,6 @@ const fieldModules = [
   "Door locking module",
   "Exhaust monitoring",
   "Pumps and dosing",
-];
-
-const controlRoom = [
-  {
-    title: "Server-grade PC",
-    note: "Primary controller",
-    points: ["AI and algorithms", "3D dashboard", "Trends and alerts", "License management"],
-  },
-  { title: "Backup PLC", note: "Fail-safe control" },
-  { title: "BMS gateway", note: "BACnet/IP integration" },
 ];
 
 function SmartChute() {
@@ -313,20 +302,14 @@ function SmartChute() {
 
             <div className="archCol">
               <div className="archHead">
-                <FaServer />
+                <FaDesktop />
                 <div>
                   <h3>Control Room</h3>
                   <span>In the building</span>
                 </div>
               </div>
-              <ul className="archRoom">
-                {controlRoom.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{item.note}</span>
-                    {item.points && <p>{item.points.join(" · ")}</p>}
-                  </li>
-                ))}
+              <ul className="checkList">
+                <li><FaCheckCircle />BMS gateway (BACnet/IP integration)</li>
               </ul>
             </div>
 
